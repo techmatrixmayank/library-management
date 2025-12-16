@@ -12,11 +12,11 @@ exports.register = async (req, res) => {
     if (existing) return res.status(400).json({ message: "Admin already exists" });
 
     const admin = new Admin({ email, password });
-    await admin.save(); // triggers pre-save hook safely
+    await admin.save();
 
     res.status(201).json({ message: "Admin registered successfully" });
   } catch (err) {
-    console.error(err); // log for debugging
+    console.error(err); 
     res.status(400).json({ message: "Registration failed", error: err.message });
   }
 };
@@ -40,8 +40,8 @@ exports.login = async (req, res) => {
 
 exports.logout = async (req, res) => {
   try {
-    const token = req.token; // middleware attaches token
-    await TokenBlacklist.create({ token }); // persist token in blacklist
+    const token = req.token; 
+    await TokenBlacklist.create({ token }); 
     res.json({ message: "Logged out successfully" });
   } catch (err) {
     res.status(500).json({ message: "Logout failed", error: err.message });
